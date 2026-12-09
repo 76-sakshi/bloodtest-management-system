@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Test System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f8fbff;
+}
+
+/* Navbar */
+nav{
+    background:white;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    margin-left:25px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#e63946;
+}
+
+/* Hero Section */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 8%;
+}
+
+.hero-content{
+    width:55%;
+}
+
+.hero-content h1{
+    font-size:55px;
+    color:#1d3557;
+    margin-bottom:20px;
+    line-height:1.2;
+}
+
+.hero-content span{
+    color:#e63946;
+}
+
+.hero-content p{
+    font-size:18px;
+    color:#555;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:8px;
+    margin-right:15px;
+    font-weight:600;
+}
+
+.primary{
+    background:#e63946;
+    color:white;
+}
+
+.secondary{
+    border:2px solid #1d3557;
+    color:#1d3557;
+}
+
+.hero-image{
+    width:40%;
+}
+
+.hero-image img{
+    width:100%;
+}
+
+/* Features */
+.features{
+    padding:80px 8%;
+    text-align:center;
+}
+
+.features h2{
+    color:#1d3557;
+    margin-bottom:40px;
+    font-size:38px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+}
+
+.card h3{
+    color:#e63946;
+    margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }} alert-dismissible fade show " role="alert">
+{{ message }}
+<span aria-hidden="true">&times;</span>
+</button>
+</div>
+    {% endfor %}
+{% endif %}
+<nav>
+    <div class="logo">🩸 Blood Test Application</div>
+
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="{% url 'appointment' %}">Book Appointment</a>
+        <a href="{% url 'report' %}">View Report</a>
+        <a href="{% url 'register' %}">Register</a>
+{% if request.session.username %}
+
+<strong style="margin: 10px;">  <span>Welcome, {{ request.session.username }}</span>
+</strong>  
+    <a href="{% url 'logout' %}">
+        Logout
+    </a>
+
+{% else %}
+
+    <a href="{% url 'login' %}">Login</a>
+
+{% endif %}
+
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Smart & Paperless <span>Blood Test System</span></h1>
+
+        <p>
+            This system helps make the entire blood testing process
+            paperless and efficient. Patients can easily book blood test
+            appointments online and securely access their blood reports
+            anytime from anywhere through the system.
+        </p>
+
+        <a href="{% url 'appointment' %}" class="btn primary">Take Appointment</a>
+        <a href="{% url 'report' %}" class="btn secondary">View Report</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966486.png" alt="Blood Test">
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Our Features</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🔐 Authentication</h3>
+            <p>Secure Login, Logout and Session Management.</p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Appointment Booking</h3>
+            <p>Patients can book and manage blood test appointments.</p>
+        </div>
+
+        <div class="card">
+            <h3>📄 Blood Reports</h3>
+            <p>View and download reports online anytime.</p>
+        </div>
+
+
+    </div>
+
+</section>
+
+</body>
+</html>

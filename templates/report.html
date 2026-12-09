@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Reports</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f8fc;
+}
+
+.container{
+    width:90%;
+    max-width:1100px;
+    margin:50px auto;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    color:#d62828;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+}
+
+.card{
+    background:white;
+    padding:50px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    color:#d62828;
+    margin-bottom:15px;
+}
+
+.card p{
+    color:#666;
+    margin-bottom:25px;
+}
+
+.btn{
+    display:inline-block;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:8px;
+    color:white;
+    margin:5px;
+}
+
+.login-btn{
+    background:#0077b6;
+}
+
+.appointment-btn{
+    background:#2a9d8f;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+th{
+    background:#d62828;
+    color:white;
+    padding:15px;
+}
+
+td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🩸 Blood Test Reports</h1>
+        <p>View your blood test reports online</p>
+    </div>
+
+    {% if request.session.username %}
+
+        {% if reports %}
+
+        <table>
+            <tr>
+                <th>Test Name</th>
+                <th>Result</th>
+                <th>Report Date</th>
+            </tr>
+
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.test_name }}</td>
+                <td>{{ report.result }}</td>
+                <td>{{ report.report_date }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% else %}
+
+        <div class="card">
+            <h2>No Reports Available</h2>
+            <p>Your blood test report has not been uploaded yet.</p>
+            <a href="{% url 'appointment' %}" class="btn appointment-btn">
+                Book Appointment
+            </a>
+        </div>
+
+        {% endif %}
+
+    {% else %}
+
+    <div class="card">
+        <h2>No Report Available</h2>
+        <p>Please login to view your reports or book a blood test appointment.</p>
+
+        <a href="{% url 'login' %}" class="btn login-btn">
+            Login
+        </a>
+
+        <a href="{% url 'appointment' %}" class="btn appointment-btn">
+            Book Appointment
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
